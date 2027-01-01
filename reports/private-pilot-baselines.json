@@ -9,41 +9,41 @@
   "models": {
     "Rules": {
       "micro": {
-        "precision": 0.6667,
-        "recall": 0.3509,
-        "f1": 0.4598,
-        "support": 57,
-        "tp": 20,
-        "fp": 10,
-        "fn": 37
+        "precision": 0.7,
+        "recall": 0.3443,
+        "f1": 0.4615,
+        "support": 61,
+        "tp": 21,
+        "fp": 9,
+        "fn": 40
       },
       "per_label": {
         "PART": {
           "precision": 0.25,
-          "recall": 0.1176,
-          "f1": 0.16,
-          "support": 17,
+          "recall": 0.1111,
+          "f1": 0.1538,
+          "support": 18,
           "tp": 2,
           "fp": 6,
-          "fn": 15
+          "fn": 16
         },
         "MAKE": {
-          "precision": 0.8571,
-          "recall": 0.8571,
-          "f1": 0.8571,
-          "support": 7,
-          "tp": 6,
-          "fp": 1,
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1": 0.9333,
+          "support": 8,
+          "tp": 7,
+          "fp": 0,
           "fn": 1
         },
         "MODEL": {
           "precision": 0.5,
-          "recall": 0.0588,
-          "f1": 0.1053,
-          "support": 17,
+          "recall": 0.0526,
+          "f1": 0.0952,
+          "support": 19,
           "tp": 1,
           "fp": 1,
-          "fn": 16
+          "fn": 18
         },
         "YEAR": {
           "precision": 1.0,
@@ -85,41 +85,41 @@
     },
     "CRF": {
       "micro": {
-        "precision": 0.7143,
-        "recall": 0.614,
-        "f1": 0.6604,
-        "support": 57,
-        "tp": 35,
-        "fp": 14,
-        "fn": 22
+        "precision": 0.7778,
+        "recall": 0.6885,
+        "f1": 0.7304,
+        "support": 61,
+        "tp": 42,
+        "fp": 12,
+        "fn": 19
       },
       "per_label": {
         "PART": {
-          "precision": 0.5333,
-          "recall": 0.4706,
-          "f1": 0.5,
-          "support": 17,
-          "tp": 8,
-          "fp": 7,
-          "fn": 9
+          "precision": 0.6471,
+          "recall": 0.6111,
+          "f1": 0.6286,
+          "support": 18,
+          "tp": 11,
+          "fp": 6,
+          "fn": 7
         },
         "MAKE": {
           "precision": 1.0,
-          "recall": 0.5714,
-          "f1": 0.7273,
-          "support": 7,
-          "tp": 4,
+          "recall": 0.625,
+          "f1": 0.7692,
+          "support": 8,
+          "tp": 5,
           "fp": 0,
           "fn": 3
         },
         "MODEL": {
-          "precision": 0.7143,
-          "recall": 0.5882,
-          "f1": 0.6452,
-          "support": 17,
-          "tp": 10,
-          "fp": 4,
-          "fn": 7
+          "precision": 0.8667,
+          "recall": 0.6842,
+          "f1": 0.7647,
+          "support": 19,
+          "tp": 13,
+          "fp": 2,
+          "fn": 6
         },
         "YEAR": {
           "precision": 1.0,
@@ -131,12 +131,12 @@
           "fn": 0
         },
         "ENGINE": {
-          "precision": 0.7143,
+          "precision": 0.625,
           "recall": 0.8333,
-          "f1": 0.7692,
+          "f1": 0.7143,
           "support": 6,
           "tp": 5,
-          "fp": 2,
+          "fp": 3,
           "fn": 1
         },
         "SIDE": {
@@ -164,37 +164,37 @@
     "0.25": {
       "training_records": 21,
       "test": {
-        "precision": 0.6579,
-        "recall": 0.4386,
-        "f1": 0.5263,
-        "support": 57,
-        "tp": 25,
-        "fp": 13,
-        "fn": 32
+        "precision": 0.5532,
+        "recall": 0.4262,
+        "f1": 0.4815,
+        "support": 61,
+        "tp": 26,
+        "fp": 21,
+        "fn": 35
       }
     },
     "0.5": {
       "training_records": 42,
       "test": {
-        "precision": 0.6731,
-        "recall": 0.614,
-        "f1": 0.6422,
-        "support": 57,
-        "tp": 35,
-        "fp": 17,
-        "fn": 22
+        "precision": 0.6923,
+        "recall": 0.5902,
+        "f1": 0.6372,
+        "support": 61,
+        "tp": 36,
+        "fp": 16,
+        "fn": 25
       }
     },
     "1.0": {
       "training_records": 84,
       "test": {
-        "precision": 0.7143,
-        "recall": 0.614,
-        "f1": 0.6604,
-        "support": 57,
-        "tp": 35,
-        "fp": 14,
-        "fn": 22
+        "precision": 0.7778,
+        "recall": 0.6885,
+        "f1": 0.7304,
+        "support": 61,
+        "tp": 42,
+        "fp": 12,
+        "fn": 19
       }
     }
   }

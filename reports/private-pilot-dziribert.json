@@ -1,0 +1,93 @@
+{
+  "model": "dziribert",
+  "checkpoint": "alger-ia/dziribert",
+  "seed": 42,
+  "epochs": 3,
+  "validation_f1_by_epoch": [
+    0,
+    0.1495,
+    0.4275
+  ],
+  "split_sizes": {
+    "train": 84,
+    "validation": 18,
+    "test": 18
+  },
+  "test": {
+    "micro": {
+      "precision": 0.3472,
+      "recall": 0.4386,
+      "f1": 0.3876,
+      "support": 57,
+      "tp": 25,
+      "fp": 47,
+      "fn": 32
+    },
+    "per_label": {
+      "PART": {
+        "precision": 0.2333,
+        "recall": 0.4118,
+        "f1": 0.2979,
+        "support": 17,
+        "tp": 7,
+        "fp": 23,
+        "fn": 10
+      },
+      "MAKE": {
+        "precision": 1.0,
+        "recall": 0.4286,
+        "f1": 0.6,
+        "support": 7,
+        "tp": 3,
+        "fp": 0,
+        "fn": 4
+      },
+      "MODEL": {
+        "precision": 0.2857,
+        "recall": 0.3529,
+        "f1": 0.3158,
+        "support": 17,
+        "tp": 6,
+        "fp": 15,
+        "fn": 11
+      },
+      "YEAR": {
+        "precision": 1.0,
+        "recall": 0.7143,
+        "f1": 0.8333,
+        "support": 7,
+        "tp": 5,
+        "fp": 0,
+        "fn": 2
+      },
+      "ENGINE": {
+        "precision": 0.3077,
+        "recall": 0.6667,
+        "f1": 0.4211,
+        "support": 6,
+        "tp": 4,
+        "fp": 9,
+        "fn": 2
+      },
+      "SIDE": {
+        "precision": 0,
+        "recall": 0.0,
+        "f1": 0,
+        "support": 3,
+        "tp": 0,
+        "fp": 0,
+        "fn": 3
+      },
+      "CONDITION": {
+        "precision": 0,
+        "recall": 0,
+        "f1": 0,
+        "support": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0
+      }
+    }
+  },
+  "max_subtokens": 96
+}

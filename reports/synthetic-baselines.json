@@ -1,0 +1,163 @@
+{
+  "seed": 42,
+  "split_sizes": {
+    "train": 35,
+    "validation": 7,
+    "test": 8
+  },
+  "method": "strict character-span micro F1; grouped by title similarity >= 0.88",
+  "models": {
+    "Rules": {
+      "micro": {
+        "precision": 0.9286,
+        "recall": 0.4062,
+        "f1": 0.5652,
+        "support": 32,
+        "tp": 13,
+        "fp": 1,
+        "fn": 19
+      },
+      "per_label": {
+        "PART": {
+          "precision": 1.0,
+          "recall": 0.25,
+          "f1": 0.4,
+          "support": 8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 6
+        },
+        "MAKE": {
+          "precision": 1.0,
+          "recall": 0.2,
+          "f1": 0.3333,
+          "support": 5,
+          "tp": 1,
+          "fp": 0,
+          "fn": 4
+        },
+        "MODEL": {
+          "precision": 1.0,
+          "recall": 0.125,
+          "f1": 0.2222,
+          "support": 8,
+          "tp": 1,
+          "fp": 0,
+          "fn": 7
+        },
+        "YEAR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "ENGINE": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "SIDE": {
+          "precision": 0.75,
+          "recall": 0.6,
+          "f1": 0.6667,
+          "support": 5,
+          "tp": 3,
+          "fp": 1,
+          "fn": 2
+        },
+        "CONDITION": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0
+        }
+      }
+    },
+    "CRF": {
+      "micro": {
+        "precision": 0.6364,
+        "recall": 0.6562,
+        "f1": 0.6462,
+        "support": 32,
+        "tp": 21,
+        "fp": 12,
+        "fn": 11
+      },
+      "per_label": {
+        "PART": {
+          "precision": 0.3333,
+          "recall": 0.375,
+          "f1": 0.3529,
+          "support": 8,
+          "tp": 3,
+          "fp": 6,
+          "fn": 5
+        },
+        "MAKE": {
+          "precision": 0.7143,
+          "recall": 1.0,
+          "f1": 0.8333,
+          "support": 5,
+          "tp": 5,
+          "fp": 2,
+          "fn": 0
+        },
+        "MODEL": {
+          "precision": 0.75,
+          "recall": 0.75,
+          "f1": 0.75,
+          "support": 8,
+          "tp": 6,
+          "fp": 2,
+          "fn": 2
+        },
+        "YEAR": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5,
+          "tp": 5,
+          "fp": 0,
+          "fn": 0
+        },
+        "ENGINE": {
+          "precision": 0,
+          "recall": 0,
+          "f1": 0,
+          "support": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0
+        },
+        "SIDE": {
+          "precision": 0.5,
+          "recall": 0.4,
+          "f1": 0.4444,
+          "support": 5,
+          "tp": 2,
+          "fp": 2,
+          "fn": 3
+        },
+        "CONDITION": {
+          "precision": 0,
+          "recall": 0.0,
+          "f1": 0,
+          "support": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 1
+        }
+      }
+    }
+  }
+}

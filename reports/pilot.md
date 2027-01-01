@@ -29,6 +29,17 @@ The CRF learning curve gave test F1 of 0.526, 0.642 and 0.660 with 25%, 50% and 
 
 The test sample had no CONDITION spans, so it cannot establish performance on that label. Per-label counts and metrics are in the accompanying JSON files.
 
+## Repeated baseline evaluation
+
+Ten grouped holdouts with seeds 42–51 gave the following descriptive results.
+
+| Method | Mean F1 | Sample SD | Range |
+|---|---:|---:|---:|
+| Rules | 0.523 | 0.052 | 0.460–0.593 |
+| CRF | 0.658 | 0.053 | 0.564–0.758 |
+
+The holdouts overlap and are statistically dependent. These values do not form a confidence interval. Full runs are in `private-repeated-baselines.json`.
+
 ## Error inspection
 
 A greedy overlap-based inspection of the CRF test predictions found 12 boundary errors, 10 missed spans and 2 spurious spans. This diagnostic groups overlapping spans separately from the exact-match metric. The local `errors` command exports individual examples for review.
@@ -37,7 +48,7 @@ A greedy overlap-based inspection of the CRF test predictions found 12 boundary 
 
 The test set is very small, the labels are provisional, and results may change substantially with another split or annotation pass. These numbers do not establish that one model is generally superior. Exact spans do not measure semantic normalization or vehicle compatibility.
 
-The next steps are independent annotation and adjudication, broader sampling, repeated group splits and error analysis by language and spelling variation. The demo currently uses synthetic examples by default. A deployment should route uncertain or missing fields to a human reviewer.
+The next steps are independent annotation and adjudication, broader sampling and error analysis by language and spelling variation. The demo currently uses synthetic examples by default. A deployment should route uncertain or missing fields to a human reviewer.
 
 ## Reproduction
 

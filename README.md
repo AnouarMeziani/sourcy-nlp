@@ -14,6 +14,10 @@ Khasni parchoc Toyota Fortuner 2018
 
 The extractor returns spans copied from the input. It does not infer a missing vehicle, certify compatibility or translate values into a canonical catalogue.
 
+## Browser demo
+
+[Open the interactive demo](https://anouarmeziani.github.io/sourcy-nlp/). It runs a CRF trained on 50 synthetic examples entirely in the browser. The private pilot results refer to a separate model trained on the private annotated sample.
+
 ## Quick start
 
 Python 3.10 or later is required.
@@ -38,6 +42,15 @@ The default demo trains on the included **synthetic** examples. They illustrate 
 - Evaluation uses exact character-span matches and reports micro and per-label precision, recall and F1. Similar titles are grouped before splitting. A fixed seed controls the split.
 
 The learning curve trains the CRF on nested subsets of training groups and evaluates each on the same held-out test set. This is exploratory with a small test set.
+
+For repeated grouped holdouts with fixed model settings
+
+```bash
+mkdir -p artifacts
+sourcy-nlp repeat data/synthetic.jsonl --output artifacts/repeated.json
+```
+
+The [private repeated-split report](reports/private-repeated-baselines.json) summarizes ten exploratory runs. The holdouts overlap, so the reported standard deviation is descriptive.
 
 ## Transformer experiments
 
@@ -74,9 +87,27 @@ For local error inspection, run `sourcy-nlp errors private/templates.jsonl --out
 
 Use the environment variable only with a fully annotated file. The editor tracks reviewed records in a neighbouring file. Do not publish private titles, contacts, raw exports or checkpoints trained on private data without reviewing their suitability for release.
 
+## Blind review
+
+Create a random subset with the original annotations removed. Keep it local and give it to a reviewer who has not seen the preliminary labels.
+
+```bash
+sourcy-nlp review-pack private/annotated.jsonl private/blind.jsonl --count 40
+SOURCY_ANNOTATION_FILE=private/blind.jsonl streamlit run tools/annotate.py
+sourcy-nlp agreement private/annotated.jsonl private/blind.jsonl --reviewed-ids private/blind.jsonl.reviewed.json
+```
+
+Save every reviewed record in the editor, including records with no entities. Agreement compares the review with the preliminary labels using exact-span F1 and token-level BIO Cohen's kappa. This is AI-assisted reference versus reviewer agreement unless both sets were independently human-labelled. Resolve disagreements before rerunning the experiment. To replace the completed subset with the reviewer's labels
+
+```bash
+sourcy-nlp merge-review private/annotated.jsonl private/blind.jsonl   --reviewed-ids private/blind.jsonl.reviewed.json --output private/partially-reviewed.jsonl
+```
+
+The remaining records retain their preliminary labels.
+
 ## Pilot results
 
-[The four-page report](reports/pilot.pdf) and [method notes](reports/pilot.md) describes the local experiment on 120 preliminary annotations from the SOURCY export. Only aggregate results are published. The private titles and annotations are excluded, so the real-data results cannot be independently reproduced from this repository alone. The synthetic dataset and its baseline results are included for a fully public workflow check.
+[The four-page report](reports/pilot.pdf) and [method notes](reports/pilot.md) describe the local experiment on 120 preliminary annotations from the SOURCY export. Only aggregate results are published. The private titles and annotations are excluded, so the real-data results cannot be independently reproduced from this repository alone. The synthetic dataset and its baseline results are included for a fully public workflow check.
 
 ## Repository layout
 
@@ -85,7 +116,9 @@ Use the environment variable only with a fully annotated file. The editor tracks
 - `data/synthetic.jsonl` contains the compiled spans.
 - `tools/compile_examples.py` regenerates the JSONL.
 - `tools/annotate.py` is a local annotation editor.
-- `demo.py` is the interactive extractor.
+- `demo.py` is the local extractor.
+- `docs/` contains the browser demo and synthetic-trained CRF.
+- `tools/export_browser_model.py` regenerates the browser model and parity fixture.
 - `reports/` contains aggregate results and methodological notes.
 
 ## Related work

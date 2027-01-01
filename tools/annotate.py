@@ -28,10 +28,13 @@ values = {}
 for label in LABELS:
     existing = [text[s["start"]:s["end"]] for s in record["spans"] if s["label"] == label]
     values[label] = st.text_input(label, " | ".join(existing), key=f"{i}-{label}")
+advanced = st.checkbox("Edit exact offsets instead")
+offset_json = st.text_area("Span JSON", json.dumps(record["spans"], ensure_ascii=False, indent=2),
+                           key=f"offsets-{i}") if advanced else None
 if st.button("Save annotation"):
     spans = []
     try:
-        for label, value in values.items():
+        for label, value in ({} if advanced else values).items():
             for phrase in (p.strip() for p in value.split("|")):
                 if not phrase:
                     continue
@@ -39,6 +42,8 @@ if st.button("Save annotation"):
                 if start < 0:
                     raise ValueError(f"{label}: phrase not found in text")
                 spans.append({"start": start, "end": start+len(phrase), "label": label})
+        if advanced:
+            spans = json.loads(offset_json)
         updated = dict(record, spans=sorted(spans, key=lambda x:x["start"]))
         validate(updated)
         records[i] = updated
@@ -46,7 +51,7 @@ if st.button("Save annotation"):
         reviewed.add(record["id"])
         review_path.write_text(json.dumps(sorted(reviewed)), encoding="utf-8")
         st.success("Saved.")
-    except ValueError as exc:
+    except (ValueError, KeyError, TypeError) as exc:
         st.error(str(exc))
 with st.expander("Current character offsets"):
     st.json(record["spans"])

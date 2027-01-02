@@ -1,5 +1,6 @@
 """Train-only gazetteer baseline and conditional random field."""
 from collections import Counter
+import math
 import unicodedata
 import regex
 from .core import LABELS, YEAR, bio, decode, tokenize
@@ -43,6 +44,30 @@ class CRF:
         ts = [tokenize(t) for t in texts]
         tags = self.model.predict([[features(t, i) for i in range(len(t))] for t in ts])
         return [decode(t, y) for t, y in zip(ts, tags)]
+
+    def predict_with_confidence(self, texts):
+        """Attach the geometric mean of predicted BIO tag marginals to each span."""
+        results = []
+        for text in texts:
+            tokens = tokenize(text)
+            if not tokens:
+                results.append([])
+                continue
+            sequence = [features(tokens, i) for i in range(len(tokens))]
+            tags = self.model.predict_single(sequence)
+            marginals = self.model.predict_marginals_single(sequence)
+            spans = decode(tokens, tags)
+            for span in spans:
+                probabilities = [
+                    marginals[i].get(tags[i], 0.0)
+                    for i, (_, start, end) in enumerate(tokens)
+                    if start >= span["start"] and end <= span["end"]
+                ]
+                span["confidence"] = round(math.exp(
+                    sum(math.log(max(p, 1e-12)) for p in probabilities) / len(probabilities)
+                ), 4)
+            results.append(spans)
+        return results
 
 
 class Rules:

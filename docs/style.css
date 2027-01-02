@@ -41,6 +41,7 @@ mark { color: var(--ink); background: #d9efed; border-radius: 3px; padding: 1px 
 .field { background: var(--paper); border: 1px solid var(--line); border-radius: 9px; padding: 11px; overflow-wrap: anywhere; }
 .field b { display: block; color: var(--muted); font-size: 11px; letter-spacing: .08em; }
 .field span { font-weight: 650; }
+.field small { display: block; color: var(--muted); font-size: 11px; margin-top: 5px; }
 details { margin-top: 16px; color: var(--muted); font-size: 14px; }
 summary { cursor: pointer; }
 pre { white-space: pre-wrap; overflow-wrap: anywhere; }

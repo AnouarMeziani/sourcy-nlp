@@ -12,7 +12,7 @@ function extract() {
     result.hidden = true;
     return;
   }
-  const spans = predict(text, model);
+  const spans = predict(text, model, true);
   const chars = Array.from(text);
   const evidence = document.querySelector("#evidence");
   const fields = document.querySelector("#fields");
@@ -25,7 +25,7 @@ function extract() {
     const value = chars.slice(span.start, span.end).join("");
     const mark = document.createElement("mark");
     mark.textContent = value;
-    mark.title = span.label;
+    mark.title = `${span.label} · model score ${Math.round(span.confidence * 100)}%`;
     evidence.append(mark);
     (grouped[span.label.toLowerCase()] ??= []).push(value);
     end = span.end;
@@ -40,7 +40,11 @@ function extract() {
     const value = document.createElement("span");
     value.dir = "auto";
     value.textContent = grouped[label].join(" · ");
-    card.append(name, value);
+    const scores = spans.filter(s => s.label.toLowerCase() === label)
+      .map(s => `${Math.round(s.confidence * 100)}%`);
+    const score = document.createElement("small");
+    score.textContent = "Model score " + scores.join(" · ");
+    card.append(name, value, score);
     fields.append(card);
   }
   document.querySelector("#json").textContent = JSON.stringify(grouped, null, 2);

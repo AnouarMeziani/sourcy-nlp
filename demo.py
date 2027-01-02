@@ -26,12 +26,15 @@ if st.button("Extract fields", type="primary"):
         st.warning("Enter a request first.")
     else:
         model = train(source, model_name)
-        spans = model.predict([text])[0]
+        spans = (model.predict_with_confidence([text]) if model_name == "CRF" else model.predict([text]))[0]
         st.subheader("Extracted fields")
         st.json(fields(text, spans))
         st.subheader("Evidence in the request")
         st.dataframe([{"field": s["label"], "text": text[s["start"]:s["end"]],
-                       "start": s["start"], "end": s["end"]} for s in spans],
+                       "start": s["start"], "end": s["end"],
+                       **({"model score": s["confidence"]} if "confidence" in s else {})} for s in spans],
                      use_container_width=True, hide_index=True)
+        if model_name == "CRF":
+            st.caption("Model scores combine token probabilities. They have not been calibrated against accuracy.")
         st.caption("Fields are copied from the text. Missing fields are omitted. "
                    "Predictions may be wrong, especially on unfamiliar spellings.")

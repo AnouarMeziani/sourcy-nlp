@@ -34,7 +34,38 @@ function attributes(tokens, i) {
   }
   return a;
 }
-export function predict(text, model) {
+function logSumExp(values) {
+  const max = Math.max(...values);
+  return max + Math.log(values.reduce((sum, v) => sum + Math.exp(v - max), 0));
+}
+
+function tagMarginals(tokens, model, tags) {
+  const labels = model.labels, n = tokens.length;
+  const emissions = tokens.map((_, i) => {
+    const attrs = attributes(tokens, i);
+    return labels.map(label => Object.entries(attrs).reduce(
+      (sum, [k, v]) => sum + (model.state[k]?.[label] || 0) * v, 0));
+  });
+  const transition = (a, b) => model.transitions[a + "|" + b] || 0;
+  const forward = [emissions[0].slice()];
+  for (let i=1; i<n; i++) {
+    forward.push(labels.map((label, j) => emissions[i][j] + logSumExp(
+      labels.map((prev, k) => forward[i-1][k] + transition(prev, label)))));
+  }
+  const backward = Array(n);
+  backward[n-1] = labels.map(() => 0);
+  for (let i=n-2; i>=0; i--) {
+    backward[i] = labels.map(prev => logSumExp(labels.map((label, j) =>
+      transition(prev, label) + emissions[i+1][j] + backward[i+1][j])));
+  }
+  const logZ = logSumExp(forward[n-1]);
+  return tags.map((tag, i) => {
+    const j = labels.indexOf(tag);
+    return Math.min(1, Math.exp(forward[i][j] + backward[i][j] - logZ));
+  });
+}
+
+export function predict(text, model, withConfidence = false) {
   const tokens = tokenize(text);
   if (!tokens.length) return [];
   const labels = model.labels, back = [];
@@ -64,5 +95,14 @@ export function predict(text, model) {
     if (prefix === "I" && active && active.label === label) active.end = tokens[i].end;
     else { active = {start:tokens[i].start, end:tokens[i].end, label}; spans.push(active); }
   });
+  if (withConfidence) {
+    const probabilities = tagMarginals(tokens, model, tags);
+    for (const span of spans) {
+      const values = probabilities.filter((_, i) =>
+        tokens[i].start >= span.start && tokens[i].end <= span.end);
+      const meanLog = values.reduce((sum, p) => sum + Math.log(Math.max(p, 1e-12)), 0) / values.length;
+      span.confidence = Number(Math.exp(meanLog).toFixed(4));
+    }
+  }
   return spans;
 }

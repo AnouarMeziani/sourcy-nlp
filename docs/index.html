@@ -41,7 +41,7 @@
         <details><summary>View JSON</summary><pre id="json"></pre></details>
       </div>
     </section>
-    <aside><strong>About this model</strong><p>The browser model is trained on 50 hand-written synthetic examples. It can miss unfamiliar spellings or return incorrect spans. It copies text from the request and does not infer missing details. The private-data pilot and its limitations are in the <a href="https://github.com/AnouarMeziani/sourcy-nlp/blob/main/reports/pilot.pdf">research report</a>.</p></aside>
+    <aside><strong>About this model</strong><p>The browser model is trained on 50 hand-written synthetic examples. It can miss unfamiliar spellings or return incorrect spans. Scores combine the predicted token probabilities and have not been calibrated against accuracy. The model copies text from the request and does not infer missing details. The private-data pilot and its limitations are in the <a href="https://github.com/AnouarMeziani/sourcy-nlp/blob/main/reports/pilot.pdf">research report</a>.</p></aside>
   </main>
   <footer>SOURCY NLP · Local inference · Synthetic demo model</footer>
   <script type="module" src="./app.mjs"></script>

@@ -34,6 +34,18 @@ streamlit run demo.py
 
 The default demo trains on the included **synthetic** examples. They illustrate the workflow and do not establish performance on real requests.
 
+## Prediction scores
+
+The CRF now returns a score for each extracted span. The score is the geometric mean of the model's predicted token tag probabilities within that span. It can help rank predictions for review. The score has not been calibrated to measure the probability that an entire field is correct.
+
+The browser demo displays scores on each field. To include them in CLI output, run
+
+```bash
+sourcy-nlp predict data/synthetic.jsonl 'Khasni parchoc Toyota Fortuner 2018' --confidence
+```
+
+The Python and browser implementations use the same scoring formula. The rules baseline does not provide scores.
+
 ## Methods
 
 - **Rules** use a longest-match lexicon built only from the training split, plus a year pattern.

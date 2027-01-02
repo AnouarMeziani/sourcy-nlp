@@ -18,6 +18,7 @@ def main():
     pr.add_argument("data", help="Training JSONL")
     pr.add_argument("text")
     pr.add_argument("--model", choices=["crf", "rules"], default="crf")
+    pr.add_argument("--confidence", action="store_true", help="Include CRF span scores")
     err = sub.add_parser("errors")
     err.add_argument("data")
     err.add_argument("--output", required=True, help="Local JSONL with test titles and errors")
@@ -108,7 +109,9 @@ def main():
     else:
         text = redact(args.text)
         model = (CRF if args.model == "crf" else Rules)().fit(records)
-        spans = model.predict([text])[0]
+        if args.confidence and args.model != "crf":
+            parser.error("--confidence requires --model crf")
+        spans = (model.predict_with_confidence([text]) if args.confidence else model.predict([text]))[0]
         print(json.dumps({"text": text, "fields": fields(text, spans), "spans": spans},
                          ensure_ascii=False, indent=2))
 
